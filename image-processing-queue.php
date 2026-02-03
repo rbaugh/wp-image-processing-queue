@@ -38,7 +38,7 @@ wp_queue()->cron( $attempts, $interval );
 /**
  * Perform plugin upgrade routines.
  */
-function ipq_upgrade_routines() {
+function ipq_upgrade_routines(): void {
 	$version = get_site_option( 'ipq_version', '0.0.0' );
 
 	if ( version_compare( $version, '1.0.0', '<' ) ) {

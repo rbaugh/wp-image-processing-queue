@@ -9,7 +9,7 @@ class Resize_Job extends Job {
     /**
      * @var array
      */
-    public $image;
+    public array $image;
 
 	/**
 	 * Image_Processing_Job constructor.
@@ -20,8 +20,10 @@ class Resize_Job extends Job {
 
 	/**
 	 * Handle job logic.
+	 *
+	 * @throws \Image_Processing_Queue\Exception
 	 */
-	public function handle() {
+	public function handle(): bool|int {
         $item = wp_parse_args( $this->image, array(
             'post_id' => 0,
             'width'   => 0,
@@ -80,9 +82,9 @@ class Resize_Job extends Job {
             'height'    => $resized_file['height'],
             'mime-type' => $resized_file['mime-type'],
         );
-        
+
         unset( $image_meta['ipq_locked'] );
-        wp_update_attachment_metadata( $post_id, $image_meta );
+        return wp_update_attachment_metadata( $post_id, $image_meta );
 	}
 
 }
